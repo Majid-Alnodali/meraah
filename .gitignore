@@ -1,0 +1,23 @@
+# ===== أسرار — لا تُرفع أبداً =====
+.env
+backend/.env
+*.local
+
+# ===== بيئة بايثون =====
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# ===== أدوات/مؤقتات =====
+.playwright-mcp/
+*.log
+
+# ===== نظام التشغيل / المحرّر =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

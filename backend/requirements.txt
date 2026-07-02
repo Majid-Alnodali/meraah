@@ -1,0 +1,9 @@
+# يتطلّب Python 3.11+
+fastapi==0.138.2
+uvicorn[standard]==0.49.0
+anthropic==0.115.0
+numpy==2.5.0
+pydantic==2.13.4
+python-dotenv==1.2.2
+httpx==0.28.1          # لازم لاختبارات الـ API (TestClient)
+pytest==9.1.1

@@ -1,0 +1,312 @@
+/* مرآة — بروتاليست، RTL، حواف حادة، بلا تدرجات.
+   محاكاة iPhone 17 Pro Max: عرض منطقي ~440px، Dynamic Island. */
+
+:root {
+  --ink: #0a0a0a;        /* الحبر الأساسي */
+  --paper: #f4f4f2;      /* خلفية الورق */
+  --line: #0a0a0a;       /* الحدود الحادة */
+  --accent: #1a4dff;     /* أزرق بنكي صريح */
+  --danger: #d21f1f;     /* خطر */
+  --safe: #0f8a3c;       /* أمان */
+  --warn: #c47a00;       /* على الحد */
+  --muted: #6b6b6b;
+  --card: #ffffff;
+  --font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background: #cfcfcc;   /* خلفية سطح المكتب المحايدة خلف الجهاز */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  color: var(--ink);
+}
+
+/* ===== إطار الجهاز ===== */
+.device { }
+
+.bezel {
+  background: #0a0a0a;
+  padding: 12px;
+  border-radius: 0;              /* بروتاليست: حواف حادة */
+  box-shadow: 10px 10px 0 #0a0a0a33;
+}
+
+.screen {
+  width: 440px;
+  height: 900px;
+  background: var(--paper);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 2px solid var(--line);
+}
+
+/* ===== شريط الحالة + Dynamic Island ===== */
+.statusbar {
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 13px;
+  font-weight: 600;
+  position: relative;
+  background: var(--paper);
+}
+.island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 116px;
+  height: 30px;
+  background: #0a0a0a;
+  border-radius: 16px;
+}
+.sb-icons { letter-spacing: 1px; }
+
+/* ===== الشاشات ===== */
+.app-screen {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.hidden { display: none !important; }
+
+/* ===== شاشة البنك ===== */
+.bank-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--line);
+}
+.bank-brand { display: flex; align-items: center; gap: 10px; }
+.bank-logo { font-size: 20px; }
+.bank-name { font-weight: 700; font-size: 16px; }
+.bell {
+  background: none; border: 2px solid var(--line);
+  width: 38px; height: 38px; font-size: 16px; cursor: pointer;
+}
+
+.balance-card {
+  margin: 18px;
+  border: 2px solid var(--line);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.balance-label { font-size: 13px; opacity: .8; }
+.balance-value { font-size: 40px; font-weight: 700; letter-spacing: -1px; }
+.balance-sub { font-size: 13px; opacity: .8; }
+
+.quick-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0 18px 8px;
+  border: 2px solid var(--line);
+}
+.quick {
+  background: var(--card);
+  border: none;
+  border-inline-start: 2px solid var(--line);
+  padding: 14px 0;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.quick:first-child { border-inline-start: none; }
+.quick span { font-size: 20px; }
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 18px 18px 10px;
+  text-transform: none;
+}
+
+.services { padding: 0 18px 24px; display: flex; flex-direction: column; gap: 0; }
+.service {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-bottom: none;
+  padding: 16px;
+  cursor: pointer;
+  text-align: start;
+  font-family: var(--font);
+}
+.service:last-child { border-bottom: 2px solid var(--line); }
+.service .svc-icon { font-size: 26px; flex: 0 0 auto; }
+.service .svc-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.service .svc-name { font-weight: 700; font-size: 15px; }
+.service .svc-desc { font-size: 12px; color: var(--muted); }
+.service .svc-go { font-size: 22px; color: var(--muted); }
+
+.service.featured {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--line);
+}
+.service.featured .svc-desc { color: #e6ecff; }
+.service.featured .svc-go { color: #fff; }
+
+/* ===== شاشة الشات ===== */
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--line);
+  background: var(--paper);
+  flex: 0 0 auto;
+}
+.reset {
+  margin-inline-start: auto;      /* يدفع الزر لأقصى الطرف */
+  background: none; border: 2px solid var(--line);
+  width: 38px; height: 38px; font-size: 18px; cursor: pointer;
+  font-family: var(--font);
+}
+.back {
+  background: none; border: 2px solid var(--line);
+  width: 38px; height: 38px; font-size: 20px; cursor: pointer;
+  font-family: var(--font);
+}
+.chat-head { display: flex; align-items: center; gap: 10px; }
+.chat-avatar {
+  width: 40px; height: 40px; border: 2px solid var(--line);
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.chat-titles { display: flex; flex-direction: column; }
+.chat-name { font-weight: 700; font-size: 15px; }
+.chat-status { font-size: 12px; color: var(--muted); }
+
+.chat-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--paper);
+}
+
+/* فقاعات المحادثة */
+.msg { max-width: 82%; padding: 12px 14px; font-size: 14px; line-height: 1.6; border: 2px solid var(--line); }
+.msg.user { align-self: flex-start; background: var(--accent); color: #fff; }
+.msg.bot  { align-self: flex-end; background: var(--card); color: var(--ink); }
+.msg.alt  { align-self: flex-end; background: #fff6e0; color: var(--ink); border-style: dashed; }
+.msg.alt .alt-tag { display: block; font-size: 11px; font-weight: 700; color: var(--warn); margin-bottom: 4px; }
+
+/* مؤشّر الكتابة */
+.typing { align-self: flex-end; display: flex; gap: 5px; padding: 14px; border: 2px solid var(--line); background: var(--card); }
+.typing i { width: 7px; height: 7px; background: var(--ink); display: block; animation: blink 1s infinite; }
+.typing i:nth-child(2){ animation-delay: .2s } .typing i:nth-child(3){ animation-delay: .4s }
+@keyframes blink { 0%,100%{opacity:.2} 50%{opacity:1} }
+
+/* بطاقة الرسم البياني داخل المحادثة */
+.chart-card {
+  align-self: flex-end;
+  width: 100%;
+  border: 2px solid var(--line);
+  background: var(--card);
+}
+.chart-head {
+  display: flex; align-items: stretch;
+  border-bottom: 2px solid var(--line);
+}
+.verdict {
+  flex: 0 0 auto; padding: 12px 14px; color: #fff; font-weight: 700; font-size: 13px;
+  display: flex; align-items: center;
+}
+.verdict.safe { background: var(--safe); }
+.verdict.borderline { background: var(--warn); }
+.verdict.risky { background: var(--danger); }
+.chart-prob { flex: 1 1 auto; padding: 12px 14px; display: flex; flex-direction: column; }
+.chart-prob b { font-size: 24px; }
+.chart-prob small { font-size: 11px; color: var(--muted); }
+
+.chart-wrap { padding: 12px; }
+.chart-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--line);
+}
+.chart-stats div { padding: 10px 14px; font-size: 12px; }
+.chart-stats div:first-child { border-inline-end: 2px solid var(--line); }
+.chart-stats b { display: block; font-size: 16px; margin-top: 2px; }
+
+/* ===== أزرار الأمثلة السريعة ===== */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-top: 2px solid var(--line);
+  background: var(--paper);
+  flex: 0 0 auto;
+}
+.chips.hidden { display: none !important; }
+.chip {
+  background: var(--card);
+  border: 2px solid var(--line);
+  padding: 8px 12px;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+}
+.chip:active { background: var(--accent); color: #fff; }
+
+/* ===== المحرّر ===== */
+.composer {
+  display: flex; gap: 0;
+  border-top: 2px solid var(--line);
+  background: var(--paper);
+  flex: 0 0 auto;
+}
+#chat-input {
+  flex: 1 1 auto;
+  border: none;
+  padding: 16px;
+  font-family: var(--font);
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#chat-input:focus { outline: none; background: #fff; }
+.send {
+  flex: 0 0 auto;
+  width: 56px;
+  border: none;
+  border-inline-start: 2px solid var(--line);
+  background: var(--accent);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.send:disabled { background: var(--muted); cursor: default; }
+
+/* شريط تمرير خفيف */
+.app-screen::-webkit-scrollbar, .chat-body::-webkit-scrollbar { width: 0; }
